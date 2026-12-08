@@ -16,7 +16,7 @@ src/gnn/agent_0*.ipynb            agent_01 (LangGraph), agent_02 (LLM multi-agen
 src/gnn/evaluation_scripts/       agent_01 on the S&P 500 history
 src/gnn/run_pit_*.sh              the scripts that ran the experiments on the GPU server
 src/gnn/Best_Hyperparameters/     the hyperparameters found for the v2 features
-tests/                            leakage, backtest and agent tests on synthetic data
+tests/                            backtest, point-in-time, leakage, training and agent tests
 ```
 
 Models: FastGCN, FastGraphSAGE, FastGAT, RTGCN, HybridLSTMGNN, DiffGraphTransformer and FinanceCost.
@@ -42,5 +42,7 @@ cd src/gnn
 PIT_MODEL=FastGraphSAGE PIT_FEATURE_SET=v2 jupyter nbconvert --to notebook --execute pit_walk_forward.ipynb
 bash run_pit_all_models.sh v2
 ```
+
+`test_backtest.py` and `test_pit.py` run without any data. The other tests need data that is not in the repository: `test_leakage.py`, `test_training.py` and `test_graph_ablation.py` use the earlier 15-year price file (`all_ohlcv_15y.parquet`), and some of the agent and direction tests use the downloaded prices and the model predictions. Without these files those tests fail or are skipped.
 
 The experiments ran on a V100 GPU. agent_02 and agent_03 need a local [Ollama](https://ollama.com) server with `qwen2.5:14b`.

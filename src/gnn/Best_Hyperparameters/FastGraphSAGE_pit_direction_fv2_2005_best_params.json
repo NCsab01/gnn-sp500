@@ -1,0 +1,110 @@
+{
+    "study_name": "FastGraphSAGE_up_net_lift_capped_pit_direction_fv2_2005",
+    "model_name": "FastGraphSAGE",
+    "objective": "up_net_lift_capped",
+    "best_value": 0.13231782106782106,
+    "best_trial_number": 178,
+    "fold_scores": [
+        0.11818722943722948,
+        0.11815476190476187,
+        0.16061147186147184
+    ],
+    "mean_fold_metrics": {
+        "hybrid_f05": 0.3147242626719895,
+        "macro_f1": 0.3407195990692377,
+        "rank_ic": 0.03021042808315404,
+        "rank_ic_t": 2.3448261571412723,
+        "top5_mean_return": 0.0035572514946882925,
+        "top5_precision": 0.38833333333333336,
+        "train_loss": 428.57985357443494,
+        "up_base_rate": 0.33400072150072146,
+        "up_call_days": 100.66666666666667,
+        "up_call_days_capped": 120.0,
+        "up_calls": 739.0,
+        "up_down_rate": 0.3022101939557961,
+        "up_down_rate_capped": 0.2933333333333334,
+        "up_lift": 0.11435290953220589,
+        "up_lift_capped": 0.09211038961038963,
+        "up_net_lift": 0.14568348036717457,
+        "up_net_lift_capped": 0.13231782106782106,
+        "up_precision": 0.4483536310329274,
+        "up_precision_capped": 0.4261111111111111
+    },
+    "n_trials_complete": 47,
+    "n_trials_pruned": 244,
+    "n_trials_failed": 7,
+    "provenance": {
+        "data_fingerprint": "0232cc0369432850",
+        "data_range": [
+            "1996-11-27",
+            "2003-06-30"
+        ],
+        "num_stocks": 308,
+        "split_boundaries": {
+            "train": "1998-07-01",
+            "val": "2003-07-01"
+        },
+        "hpo_uses_only_split": "train",
+        "feature_version": 1,
+        "settings": {
+            "n_trials": 500,
+            "n_folds": 3,
+            "fold_val_days": 120,
+            "epochs": 35,
+            "patience": 5,
+            "objective": "up_net_lift_capped",
+            "seed": 42,
+            "timeout_hours": 1.0,
+            "pruner_startup_trials": 10,
+            "pruner_warmup_steps": 4,
+            "symbols": null,
+            "tag": "_pit_direction_fv2_2005",
+            "fixed_params": {
+                "label_strategy": "quantile",
+                "quantile_cutoff": 0.333,
+                "feature_set": "v2"
+            },
+            "boundaries": {
+                "train": "1998-07-01",
+                "val": "2003-07-01"
+            }
+        }
+    },
+    "fixed_params": {
+        "label_strategy": "quantile",
+        "quantile_cutoff": 0.333,
+        "feature_set": "v2"
+    },
+    "best_params": {
+        "lookback_window": 15,
+        "k_neighbors": 12,
+        "min_corr": 0.3,
+        "min_degree": 0,
+        "use_wavelet_smoothing": true,
+        "use_wavelet_features": false,
+        "wavelet_family": "db2",
+        "temporal_module": "none",
+        "num_layers": 5,
+        "aggr": "max",
+        "hidden_dim": 512,
+        "activation": "gelu",
+        "residual": true,
+        "use_norm": false,
+        "dropout": 0.22170823461638844,
+        "mlp_layers": 1,
+        "mlp_norm": "none",
+        "mlp_dropout": 0.08282921493852138,
+        "learning_rate": 0.008620997872735407,
+        "weight_decay": 0.005825583794738183,
+        "batch_size": 128,
+        "optimizer": "AdamW",
+        "weight_init": "xavier_uniform",
+        "loss_weighting": false,
+        "label_smoothing": 0.05986670722468157,
+        "label_strategy": "quantile",
+        "quantile_cutoff": 0.333,
+        "feature_set": "v2",
+        "fixed_threshold": 0.015,
+        "label_horizon": 1
+    }
+}
